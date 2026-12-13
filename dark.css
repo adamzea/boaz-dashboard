@@ -51,3 +51,25 @@ body {
 .ui-dialog {
 	box-shadow: none;
 }
+
+/*
+ * Customizer: the preview must show the site's real colors, so here the page isn't flipped, only the
+ * controls around the preview. The theme browser hides the preview, and is flipped whole as usual.
+ */
+html:has(.wp-customizer .wp-full-overlay:not(.in-themes-panel)) {
+	filter: none;
+}
+
+.wp-customizer .wp-full-overlay:not(.in-themes-panel) #customize-controls,
+.wp-customizer #available-widgets,
+.wp-customizer #available-menu-items,
+.wp-customizer #wp-link-wrap,
+.wp-customizer .media-modal,
+.wp-customizer > div:not(.wp-full-overlay) .components-popover,
+.wp-customizer > .mce-container {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+.wp-customizer #customize-preview {
+	background: #1d2327;
+}
