@@ -8,6 +8,20 @@ A small WordPress plugin that makes the dashboard easier to use, especially on a
 
 It doesn't edit any WordPress files, so updates can't overwrite it. Visitors who aren't signed in never load any of it. Deactivate it to get the normal dashboard back.
 
+## Screenshots
+
+**On a computer, in dark mode.** The collapsed sidebar has a name under every icon.
+
+![WordPress dashboard in dark mode, with a name under each icon in the collapsed sidebar](screenshots/desktop-dark.png)
+
+**On a phone.** The toolbar is at the bottom edge, with a label under each icon.
+
+<img src="screenshots/phone.png" width="375" alt="WordPress dashboard at phone width, with the labeled toolbar at the bottom of the screen">
+
+**The settings, on your profile page.**
+
+![Profile page with the two BoAZ dashboard checkboxes, for labels and for dark mode](screenshots/profile-settings.png)
+
 ## Install
 
 1. On this page, choose **Code > Download ZIP**.
