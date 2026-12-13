@@ -1,0 +1,53 @@
+/*
+ * Automatic dark mode. Loaded only when the device asks for dark.
+ * The whole page is flipped (hue-rotate keeps blue blue and red red), then things that must keep
+ * their real colors, or are dark already, are flipped back.
+ */
+html {
+	filter: invert(1) hue-rotate(180deg);
+	background: #f4f4f4;
+}
+
+img:not([src$=".svg"], [src^="data:image/svg"]),
+video,
+iframe[src*="youtube"],
+iframe[src*="vimeo"],
+.wp-color-result,
+.iris-picker,
+.attachment-preview [style*="background-image"],
+#adminmenuback,
+#adminmenuwrap,
+#wpadminbar {
+	filter: invert(1) hue-rotate(180deg);
+}
+
+/* Inside the parts flipped back above. */
+#wpadminbar img,
+#adminmenuwrap img {
+	filter: none !important;
+}
+
+/* These colors are flipped: light grey here shows as a panel slightly lighter than the page. */
+body {
+	background: #f4f4f4;
+}
+
+.postbox,
+.stuffbox,
+.card,
+.widefat,
+.plugin-card,
+.welcome-panel-column-container {
+	background: #e6e6e6;
+}
+
+/* Dark shadows would turn into white glows. */
+.postbox,
+.stuffbox,
+.card,
+.widefat,
+.notice,
+.media-modal-content,
+.ui-dialog {
+	box-shadow: none;
+}
