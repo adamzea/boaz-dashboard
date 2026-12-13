@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BoAZ dashboard
  * Description:       Makes the WordPress dashboard easier to use: text labels under every icon, the toolbar at the bottom of the screen on phones (also on public pages while signed in), and automatic dark mode. Only adds styles, so deactivating it brings back the normal dashboard. Switches are on your profile page.
- * Version:           1.1.2
+ * Version:           1.1.3
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Book of Adamz
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BOAZ_DASH_VERSION = '1.1.2';
+const BOAZ_DASH_VERSION = '1.1.3';
 
 /**
  * Whether the current user has a feature on. Both are on until switched off.
@@ -121,7 +121,7 @@ add_action(
 		if ( is_admin() && boaz_dash_is_on( 'dark' ) ) {
 			wp_register_style( 'boaz-dash-blocks', false, array(), BOAZ_DASH_VERSION );
 			wp_enqueue_style( 'boaz-dash-blocks' );
-			wp_add_inline_style( 'boaz-dash-blocks', '@media (prefers-color-scheme: dark) { .editor-styles-wrapper :is(img, video, iframe, .wp-block-button__link) { filter: invert(1) hue-rotate(180deg); } }' );
+			wp_add_inline_style( 'boaz-dash-blocks', '@media (prefers-color-scheme: dark) { .editor-styles-wrapper :is(img, video, iframe, a.btn, .wp-block-button__link) { filter: brightness(var(--boaz-dash-brightness, 1)) invert(1) hue-rotate(180deg); } .editor-styles-wrapper a.btn img { filter: none; } }' );
 		}
 	}
 );
