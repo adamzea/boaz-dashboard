@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BoAZ dashboard
  * Description:       Makes the WordPress dashboard easier to use: text labels under every icon, the toolbar at the bottom of the screen on phones (also on public pages while signed in), and automatic dark mode. Only adds styles, so deactivating it brings back the normal dashboard. Switches are on your profile page.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Book of Adamz
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BOAZ_DASH_VERSION = '1.1.0';
+const BOAZ_DASH_VERSION = '1.1.1';
 
 /**
  * Whether the current user has a feature on. Both are on until switched off.
@@ -100,14 +100,29 @@ add_action(
 	999
 );
 
-// Dark mode flips the editor's content too, so flip its photos and videos back.
+// Dark mode flips the classic editor's content too, so flip photos, videos and button links back.
+// Deep reds come back too dark; a theme's editor stylesheet can set --boaz-dash-brightness to correct that.
 add_filter(
 	'tiny_mce_before_init',
 	static function ( array $init ): array {
 		if ( is_admin() && boaz_dash_is_on( 'dark' ) ) {
-			$init['content_style'] = ( $init['content_style'] ?? '' ) . ' @media (prefers-color-scheme: dark) { img, video, iframe { filter: invert(1) hue-rotate(180deg); } }';
+			$init['content_style'] = ( $init['content_style'] ?? '' ) . ' @media (prefers-color-scheme: dark) {'
+				. ' img, video, iframe, a.btn, a[class*=button] { filter: brightness(var(--boaz-dash-brightness, 1)) invert(1) hue-rotate(180deg); }'
+				. ' a.btn img, a[class*=button] img { filter: none; } }';
 		}
 		return $init;
+	}
+);
+
+// The same for the block editor, whose content is in a frame that dark.css can't reach.
+add_action(
+	'enqueue_block_assets',
+	static function (): void {
+		if ( is_admin() && boaz_dash_is_on( 'dark' ) ) {
+			wp_register_style( 'boaz-dash-blocks', false, array(), BOAZ_DASH_VERSION );
+			wp_enqueue_style( 'boaz-dash-blocks' );
+			wp_add_inline_style( 'boaz-dash-blocks', '@media (prefers-color-scheme: dark) { .editor-styles-wrapper :is(img, video, iframe, .wp-block-button__link) { filter: invert(1) hue-rotate(180deg); } }' );
+		}
 	}
 );
 
