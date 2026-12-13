@@ -3,10 +3,10 @@
 A small WordPress plugin that makes the dashboard easier to use, especially on a phone.
 
 - **No more mystery icons.** When the sidebar is collapsed, every icon has its name below it, including icons added by other plugins.
-- **One-handed phone use.** On screens up to 782px wide, the toolbar moves to the bottom edge, with smaller icons and a short label under each one. Submenus open upward.
+- **One-handed phone use.** On screens up to 782px wide, the toolbar moves to the bottom edge, with smaller icons and a short label under each one. Submenus open upward. The toolbar works the same way on your public pages while you're signed in.
 - **Automatic dark mode.** The dashboard follows your device's light or dark setting. Photos and videos keep their real colors.
 
-It doesn't edit any WordPress files, so updates can't overwrite it. It only runs in the dashboard, never on your public site. Deactivate it to get the normal dashboard back.
+It doesn't edit any WordPress files, so updates can't overwrite it. Visitors who aren't signed in never load any of it. Deactivate it to get the normal dashboard back.
 
 ## Install
 
@@ -36,6 +36,8 @@ Dark mode flips the colors of the whole page with a CSS filter, then flips photo
 ## Known limits
 
 - Tested with WordPress 7.2 in desktop Chrome, at phone and desktop widths. Not yet tested in Safari on an iPhone, or in the block editor.
+- On public pages, the toolbar can cover things a theme or plugin fixes to the bottom of the screen on phones. The Bottom Tab Bar plugin used on the author's site is handled: its bar sits just above the toolbar.
+- On phones narrower than 360px, the longest labels are cut short on public pages.
 - The toolbar has hand-picked short labels for WordPress, Yoast SEO and W3 Total Cache. Other plugins' buttons use their own text.
 
 ## License

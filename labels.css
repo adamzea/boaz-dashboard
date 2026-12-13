@@ -167,10 +167,14 @@
 	display: none;
 }
 
-/* 3. Phones and small tablets (782px is where WordPress switches): toolbar at the bottom, labels under the icons. */
+/*
+ * 3. Phones and small tablets (782px is where WordPress switches): toolbar at the bottom, labels under the icons.
+ * Used in the dashboard, and on public pages while signed in.
+ */
 @media screen and (max-width: 782px) {
-	html.wp-toolbar {
+	html:root {
 		--wp-admin--admin-bar--height: 0px;
+		margin-top: 0 !important; /* WordPress makes room at the top of public pages with !important. */
 		padding-top: 0;
 		padding-bottom: var(--boaz-bar);
 	}
@@ -178,7 +182,7 @@
 		padding-top: 0;
 	}
 
-	html.wp-toolbar #wpadminbar {
+	html:root #wpadminbar {
 		position: fixed;
 		top: auto;
 		bottom: 0;
@@ -186,14 +190,14 @@
 	}
 
 	/* One row that always fills the width. WordPress hides the less-used buttons on narrow screens, so it fits without scrolling. */
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks {
+	html:root #wpadminbar #wp-toolbar.quicklinks {
 		display: flex;
 		height: 100%;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul {
 		display: contents;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li {
 		position: static;
 		flex: 1 1 auto;
 		float: none;
@@ -202,7 +206,7 @@
 	}
 
 	/* font-size 0 hides loose text such as the site name; the label has its own size. */
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -218,7 +222,7 @@
 		line-height: 1;
 		text-indent: 0;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item .boaz-label {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item .boaz-label {
 		display: block;
 		max-width: 100%;
 		overflow: hidden;
@@ -229,14 +233,14 @@
 		letter-spacing: -0.01em;
 	}
 
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > * {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > * {
 		flex: none;
 	}
 
 	/* Icons, 22px instead of 32-40px. */
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon,
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .yoast-logo,
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .googlesitekit-wp-adminbar__icon {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon,
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .yoast-logo,
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .googlesitekit-wp-adminbar__icon {
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -251,15 +255,15 @@
 		background-size: 20px;
 		background-position: center;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon::before {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon::before {
 		font-size: 22px;
 		line-height: 1;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon svg {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .ab-icon svg {
 		width: 22px;
 		height: 22px;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > img {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > img {
 		position: static;
 		width: 22px;
 		height: 22px;
@@ -267,7 +271,7 @@
 		min-height: 0;
 		margin: 0;
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li.has-site-icon > .ab-item > .ab-icon,
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li.has-site-icon > .ab-item > .ab-icon,
 	#wpadminbar #wp-admin-bar-my-account .ab-item > .user-display-name {
 		display: none;
 	}
@@ -300,7 +304,7 @@
 	}
 
 	/* Yoast's SEO score dot, in the post editor. */
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .wpseo-score-icon {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-item > .wpseo-score-icon {
 		position: absolute;
 		top: 6px;
 		left: 50%;
@@ -312,7 +316,7 @@
 	}
 
 	/* Submenus open upward, full width, and scroll if they are taller than the screen. */
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-sub-wrapper {
+	html:root #wpadminbar #wp-toolbar.quicklinks > ul > li > .ab-sub-wrapper {
 		position: absolute;
 		top: auto;
 		bottom: 100%;
@@ -325,7 +329,7 @@
 		overscroll-behavior: contain;
 		box-shadow: 0 -3px 5px rgba(0, 0, 0, 0.2);
 	}
-	html.wp-toolbar #wpadminbar #wp-toolbar.quicklinks .ab-sub-wrapper .ab-sub-wrapper {
+	html:root #wpadminbar #wp-toolbar.quicklinks .ab-sub-wrapper .ab-sub-wrapper {
 		position: static;
 		width: auto;
 		margin: 0;
@@ -356,5 +360,11 @@
 	body .editor-post-publish-panel {
 		top: 0;
 		bottom: var(--boaz-bar);
+	}
+
+	/* Public pages: the Bottom Tab Bar plugin's bar sits on top of the toolbar instead of under it. */
+	html:root body.admin-bar .boa-btb,
+	html:root body.admin-bar .boa-btb-sheet__panel {
+		margin-bottom: var(--boaz-bar);
 	}
 }

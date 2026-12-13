@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       BoAZ dashboard
- * Description:       Makes the WordPress dashboard easier to use: text labels under every icon, the toolbar at the bottom of the screen on phones, and automatic dark mode. Only adds styles, so deactivating it brings back the normal dashboard. Switches are on your profile page.
- * Version:           1.0.0
+ * Description:       Makes the WordPress dashboard easier to use: text labels under every icon, the toolbar at the bottom of the screen on phones (also on public pages while signed in), and automatic dark mode. Only adds styles, so deactivating it brings back the normal dashboard. Switches are on your profile page.
+ * Version:           1.1.0
  * Requires at least: 7.0
  * Requires PHP:      8.1
  * Author:            Book of Adamz
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const BOAZ_DASH_VERSION = '1.0.0';
+const BOAZ_DASH_VERSION = '1.1.0';
 
 /**
  * Whether the current user has a feature on. Both are on until switched off.
@@ -28,12 +28,20 @@ function boaz_dash_is_on( string $feature, ?int $user_id = null ): bool {
 	return 'off' !== get_user_meta( $user_id ?? get_current_user_id(), 'boaz_dash_' . $feature, true );
 }
 
+/**
+ * Labels, for the dashboard and for the toolbar on public pages.
+ */
+function boaz_dash_enqueue_labels(): void {
+	if ( is_admin_bar_showing() && boaz_dash_is_on( 'labels' ) ) {
+		wp_enqueue_style( 'boaz-dash-labels', plugins_url( 'labels.css', __FILE__ ), array( 'admin-bar' ), BOAZ_DASH_VERSION );
+	}
+}
+add_action( 'admin_enqueue_scripts', 'boaz_dash_enqueue_labels', 99 );
+add_action( 'wp_enqueue_scripts', 'boaz_dash_enqueue_labels', 99 );
+
 add_action(
 	'admin_enqueue_scripts',
 	static function (): void {
-		if ( boaz_dash_is_on( 'labels' ) ) {
-			wp_enqueue_style( 'boaz-dash-labels', plugins_url( 'labels.css', __FILE__ ), array( 'admin-bar' ), BOAZ_DASH_VERSION );
-		}
 		if ( boaz_dash_is_on( 'dark' ) ) {
 			wp_enqueue_style( 'boaz-dash-dark', plugins_url( 'dark.css', __FILE__ ), array(), BOAZ_DASH_VERSION, '(prefers-color-scheme: dark)' );
 		}
@@ -51,9 +59,11 @@ function boaz_dash_toolbar_label( string $id, string $title ): string {
 	$short = array(
 		'menu-toggle'     => __( 'Menu', 'boaz-dashboard' ),
 		'wp-logo'         => __( 'About', 'boaz-dashboard' ),
-		'site-name'       => __( 'Site', 'boaz-dashboard' ),
+		// The same button goes to the site from the dashboard, and to the dashboard from the site.
+		'site-name'       => is_admin() ? __( 'Site', 'boaz-dashboard' ) : __( 'Dashboard', 'boaz-dashboard' ),
 		'my-sites'        => __( 'Sites', 'boaz-dashboard' ),
 		'updates'         => __( 'Updates', 'boaz-dashboard' ),
+		'edit'            => __( 'Edit', 'boaz-dashboard' ),
 		'comments'        => __( 'Comments', 'boaz-dashboard' ),
 		'new-content'     => __( 'New', 'boaz-dashboard' ),
 		'command-palette' => __( 'Search', 'boaz-dashboard' ),
@@ -68,7 +78,7 @@ add_action(
 	'wp_before_admin_bar_render',
 	static function (): void {
 		global $wp_admin_bar;
-		if ( ! is_admin() || ! boaz_dash_is_on( 'labels' ) ) {
+		if ( ! boaz_dash_is_on( 'labels' ) ) {
 			return;
 		}
 		foreach ( (array) $wp_admin_bar->get_nodes() as $node ) {
